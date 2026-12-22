@@ -3,7 +3,7 @@
 // =========================================================================
 
 const MAP_STATUS_DEFS = [
-  { key: 'HT',        label: 'Hoàn thành GPMB',        color: '#059669', border: '#064e3b', fillOpacity: 0.74 },
+  { key: 'HT',        label: 'Hoàn thành GPMB',        color: '#facc15', border: '#a16207', fillOpacity: 0.78 },
   { key: 'BGMB',      label: 'Đã Bàn giao MB',         color: '#0d9488', border: '#115e59', fillOpacity: 0.70 },
   { key: 'PAID',      label: 'Đã chi trả BT',          color: '#2563eb', border: '#1e3a8a', fillOpacity: 0.68 },
   { key: 'CC',        label: 'Cưỡng chế THĐ',          color: '#dc2626', border: '#7f1d1d', fillOpacity: 0.76 },
