@@ -40,6 +40,10 @@ let gpmbGeoJsonLayer = null;
 let gpmbBoundaryRenderer = null;
 let gpmbBoundaryHaloLayer = null;
 let gpmbBoundaryOverlayLayer = null;
+let gpmbQhData = null;
+let gpmbQhLayer = null;
+let gpmbQhRenderer = null;
+let gpmbShowQh = false;
 let gpmbGdLabelsLayer = null;
 let gpmbLabelsLayer = null;
 let gpmbBaseLayers = {};
@@ -835,6 +839,78 @@ async function loadGpmbBoundariesData() {
   return null;
 }
 
+async function loadGpmbQhData() {
+  if (window.__GPMB_MAP_QH__ && Array.isArray(window.__GPMB_MAP_QH__.features)) {
+    return window.__GPMB_MAP_QH__;
+  }
+  try {
+    await loadExternalScriptOnce('./maps/cvtt-dong-xoai-qh.js');
+    if (window.__GPMB_MAP_QH__ && Array.isArray(window.__GPMB_MAP_QH__.features)) {
+      return window.__GPMB_MAP_QH__;
+    }
+  } catch (e) {
+    console.warn('Không tải được maps/cvtt-dong-xoai-qh.js:', e);
+  }
+  return null;
+}
+
+function renderGpmbQhOverlay() {
+  if (!gpmbMapInstance) return;
+  if (gpmbQhLayer) {
+    gpmbMapInstance.removeLayer(gpmbQhLayer);
+    gpmbQhLayer = null;
+  }
+  if (!gpmbShowQh || !gpmbQhData) return;
+
+  if (!gpmbQhRenderer) {
+    gpmbQhRenderer = L.canvas({ pane: MAP_NON_INTERACTIVE_PANE, padding: 0.3 });
+  }
+  const isDarkBg = gpmbCurrentBaseKey === 'satellite';
+  const styleByCat = {
+    ranh:      { color: isDarkBg ? '#ff3b30' : '#dc2626', weight: 2.6, opacity: 0.95, dashArray: '10 4', fill: false },
+    duong:     { color: isDarkBg ? '#f8fafc' : '#0f172a', weight: 1.4, opacity: 0.9,  fill: false },
+    timduong:  { color: isDarkBg ? '#fb7185' : '#dc2626', weight: 1.0, opacity: 0.8,  dashArray: '8 4 2 4', fill: false },
+    chigioi:   { color: isDarkBg ? '#fb923c' : '#ea580c', weight: 1.1, opacity: 0.85, dashArray: '5 4', fill: false },
+    chialo:    { color: isDarkBg ? '#fde047' : '#4338ca', weight: 1.0, opacity: 0.85, fill: false },
+    congvien:  { color: isDarkBg ? '#4ade80' : '#15803d', weight: 1.2, opacity: 0.9,  fillColor: '#22c55e', fillOpacity: 0.24 },
+    congtrinh: { color: isDarkBg ? '#38bdf8' : '#0369a1', weight: 1.2, opacity: 0.9,  fillColor: '#0ea5e9', fillOpacity: 0.22 }
+  };
+
+  gpmbQhLayer = L.geoJSON(gpmbQhData, {
+    pane: MAP_NON_INTERACTIVE_PANE,
+    renderer: gpmbQhRenderer,
+    interactive: false,
+    style: (feat) => {
+      const p = feat.properties || {};
+      const base = styleByCat[p.cat] || { color: isDarkBg ? '#e2e8f0' : '#334155', weight: 1, opacity: 0.8, fill: false };
+      if (p.geom === 'fill') {
+        return { interactive: false, stroke: false, fill: true, fillColor: base.fillColor || base.color, fillOpacity: base.fillOpacity || 0.22 };
+      }
+      return { interactive: false, color: base.color, weight: base.weight, opacity: base.opacity, dashArray: base.dashArray || null, fill: false };
+    }
+  }).addTo(gpmbMapInstance);
+}
+
+async function toggleMapQhOverlay() {
+  gpmbShowQh = !gpmbShowQh;
+  const btn = document.getElementById('btn-map-toggle-qh');
+  if (gpmbShowQh && !gpmbQhData) {
+    if (btn) btn.textContent = '⏳ Đang nạp bản đồ QH...';
+    gpmbQhData = await loadGpmbQhData();
+    if (!gpmbQhData) {
+      gpmbShowQh = false;
+      showToast('Không tải được dữ liệu bản đồ Quy hoạch 1/500.', 'error');
+    }
+  }
+  if (btn) {
+    btn.textContent = gpmbShowQh ? '🗺️ Bản đồ QH 1/500: Bật' : '🗺️ Bản đồ QH 1/500: Tắt';
+    btn.className = gpmbShowQh
+      ? 'px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-700 shadow-sm cursor-pointer'
+      : 'px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 cursor-pointer';
+  }
+  renderGpmbQhOverlay();
+}
+
 // Chỉ vẽ đường viền bao ngoài các giai đoạn GĐ 1–GĐ 5 trên Pane riêng (không hộp nhãn, không chặn click)
 function renderGpmbBoundaryOverlay() {
   if (!gpmbMapInstance || !gpmbBoundariesData) return;
@@ -1061,6 +1137,7 @@ function setMapBaseLayer(baseKey) {
   if (container) {
     container.style.background = baseKey === 'blank' ? '#f8fafc' : '#0f172a';
   }
+  if (gpmbShowQh) renderGpmbQhOverlay();
   document.querySelectorAll('.map-base-btn').forEach(btn => {
     const active = btn.dataset.base === baseKey;
     btn.className = active

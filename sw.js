@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cvtt-dong-xoai-pwa-v24';
+const CACHE_NAME = 'cvtt-dong-xoai-pwa-v25';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const CORE_ASSETS = [
   './maps/cvtt-dong-xoai-parcels.geojson',
   './maps/cvtt-dong-xoai-parcels.js',
   './maps/cvtt-dong-xoai-boundaries.js',
+  './maps/cvtt-dong-xoai-qh.js',
   './js/core.js',
   './js/dashboard.js',
   './js/parcels.js',
