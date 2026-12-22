@@ -14,6 +14,7 @@
   <link rel="icon" type="image/png" href="./icon-192.png">
   <!-- Compiled Tailwind CSS v3 + Custom Styles -->
   <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="./css/pdf-docs.css">
   <!-- Leaflet WebGIS (Bản đồ địa chính 06 tờ) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
@@ -190,19 +191,19 @@
         <span>3. Theo Hộ gia đình</span>
       </button>
 
-      <button type="button" id="tab-btn-transfer" onclick="switchMainTab('transfer')" class="tab-nav-btn active flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer bg-white text-emerald-950 shadow-sm">
+      <button type="button" id="tab-btn-transfer" onclick="switchMainTab('transfer')" class="tab-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer text-slate-200 hover:bg-white/10">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="banknote" aria-hidden="true" class="lucide lucide-banknote w-4 h-4 text-indigo-300"><rect width="20" height="12" x="2" y="6" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
-        <span>4. Sheet Bố trí vốn &amp; Chuyển tiền</span>
-      </button>
-
-      <button type="button" id="tab-btn-zalo" onclick="switchMainTab('zalo')" class="tab-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer text-slate-200 hover:bg-white/10">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="share-2" aria-hidden="true" class="lucide lucide-share-2 w-4 h-4 text-sky-300"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>
-        <span>5. Báo cáo Zalo</span>
+        <span>4. Chi trả BT&amp;HT</span>
       </button>
 
       <button type="button" id="tab-btn-map" onclick="switchMainTab('map')" class="tab-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer text-slate-200 hover:bg-white/10">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map" aria-hidden="true" class="lucide lucide-map w-4 h-4 text-amber-300"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg>
-        <span>6. Bản đồ địa chính (6 tờ)</span>
+        <span>5. Bản đồ địa chính (6 tờ)</span>
+      </button>
+
+      <button type="button" id="tab-btn-zalo" onclick="switchMainTab('zalo')" class="tab-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer text-slate-200 hover:bg-white/10">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="share-2" aria-hidden="true" class="lucide lucide-share-2 w-4 h-4 text-sky-300"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>
+        <span>6. Báo cáo Zalo</span>
       </button>
     </div>
   </header>
@@ -975,8 +976,10 @@
       </div>
     </section>
 
+    
+
     <!-- =================================================================== -->
-    <!-- TAB 4: SHEET BỐ TRÍ VỐN CÔNG TY & QUỸ CÒN LẠI SAU CHI TRẢ           -->
+    <!-- TAB 4: CHI TRẢ BT&HT — CÔNG TY CHUYỂN TIỀN & CHI CHO HỘ DÂN           -->
     <!-- =================================================================== -->
     <section id="view-transfer" class="space-y-4 hidden">
       <!-- 4 Thẻ KPI Tổng hợp Dòng tiền & Quỹ còn lại -->
@@ -996,7 +999,7 @@
             <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900 font-extrabold text-[11px]"><span id="tr-kpi-paid-hh">290</span> hộ (<span id="tr-kpi-paid-cnt">326</span> thửa)</span>
           </div>
           <div id="tr-kpi-paid-total" class="text-xl sm:text-2xl font-extrabold text-teal-900 mt-1.5">206.599.363.789 đ</div>
-          <p class="text-[11px] text-teal-800 font-semibold mt-1" id="tr-kpi-allocated-sub">Đã bố trí vốn cho: 290 hộ (206.519.395.789 đ)</p>
+          <p class="text-[11px] text-teal-800 font-semibold mt-1" id="tr-kpi-allocated-sub">Tổng tiền đã chi trả bồi thường & hỗ trợ cho hộ dân</p>
         </div>
 
         <div id="tr-kpi-balance-card" class="bg-emerald-50/90 rounded-2xl border-2 border-emerald-500 p-4 shadow-sm">
@@ -1007,7 +1010,7 @@
             </span>
           </div>
           <div id="tr-kpi-remaining" class="text-xl sm:text-2xl font-extrabold text-emerald-800 mt-1.5">9.869.992.996 đ</div>
-          <p id="tr-kpi-remaining-note" class="text-[11px] font-bold text-emerald-800 mt-1">= ① Công ty chuyển − ② Đã chi trả (Chưa phân bổ: 9.949.960.996 đ)</p>
+          <p id="tr-kpi-remaining-note" class="text-[11px] font-bold text-emerald-800 mt-1">= ① Công ty đã chuyển − ② Đã chi trả cho dân</p>
         </div>
 
         <div class="bg-white rounded-2xl border border-amber-200 border-t-4 border-t-amber-500 p-4 shadow-sm">
@@ -1037,11 +1040,11 @@
             <button type="button" onclick="addCompanyTransferRound()" class="transfer-edit-control inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-sm cursor-pointer">
               <span>+ Thêm đợt chuyển tiền</span>
             </button>
-            <button type="button" id="btn-sync-transfer-gsheet" onclick="openTransferGoogleSheetModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold text-xs shadow-sm cursor-pointer" title="Cấu hình & nạp dữ liệu Bảng 1 từ đường link Google Sheet">
+            <button type="button" id="btn-sync-transfer-gsheet" onclick="openTransferGoogleSheetModal()" class="admin-only-control inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold text-xs shadow-sm cursor-pointer" title="Cấu hình & nạp dữ liệu Bảng 1 từ đường link Google Sheet">
               <i data-lucide="link" class="w-3.5 h-3.5"></i>
               <span>Nạp từ đường link Google Sheet</span>
             </button>
-            <button type="button" id="btn-quick-sync-transfer-gsheet" onclick="quickSyncTransferFromGoogleSheet()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm cursor-pointer" title="Cập nhật nhanh Bảng 1 trực tiếp từ link Google Sheet mặc định">
+            <button type="button" id="btn-quick-sync-transfer-gsheet" onclick="quickSyncTransferFromGoogleSheet()" class="admin-only-control inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm cursor-pointer" title="Cập nhật nhanh Bảng 1 trực tiếp từ link Google Sheet mặc định">
               <i data-lucide="refresh-cw" id="icon-sync-transfer-gsheet" class="w-3.5 h-3.5"></i>
               <span id="lbl-sync-transfer-gsheet">Cập nhật</span>
             </button>
@@ -1093,93 +1096,13 @@
         </div>
       </div>
 
-      <!-- BẢNG 2: BỐ TRÍ VỐN VÀO NHỮNG HỘ NÀO -->
-      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
-        <div class="p-3.5 sm:p-4 border-b border-slate-200 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md bg-emerald-700 text-white font-extrabold text-[11px]">BẢNG 2</span>
-                <h3 class="text-sm font-extrabold text-slate-900">Bố trí vốn vào những hộ nào (Tổng hợp &amp; phân bổ theo Hộ gia đình)</h3>
-              </div>
-              <p class="text-[11px] text-slate-500 mt-0.5">Theo dõi từng hộ gia đình được bố trí bao nhiêu vốn, thuộc đợt chuyển nào và đã chi trả thực tế bao nhiêu</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="document.getElementById('monthly-cashflow-card')?.scrollIntoView({behavior:'smooth'})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs shadow-sm cursor-pointer">
-                <span>📅 Báo cáo Thu - Chi - Dư theo Từng tháng ↓</span>
-              </button>
-              <button type="button" onclick="autoFillCapitalForPaidParcels(false)" class="transfer-edit-control inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm cursor-pointer">
-                <span>⚡ Tự động bố trí vốn = Đã chi trả (các hộ đã chi)</span>
-              </button>
-            </div>
-          </div>
-
-          <div id="tr-hh-status-pills" class="flex flex-wrap items-center gap-1.5 text-xs"><button type="button" onclick="setTransferHhQuickFilter('ALL')" class="px-3 py-1.5 rounded-xl font-extrabold border transition cursor-pointer bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50">Tất cả hộ (900)</button><button type="button" onclick="setTransferHhQuickFilter('ALLOCATED')" class="px-3 py-1.5 rounded-xl font-extrabold border transition cursor-pointer bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50">✅ Đã bố trí vốn (290 hộ)</button><button type="button" onclick="setTransferHhQuickFilter('PAID')" class="px-3 py-1.5 rounded-xl font-extrabold border transition cursor-pointer bg-indigo-700 text-white border-indigo-700 shadow-sm">💰 Đã chi trả (290 hộ)</button><button type="button" onclick="setTransferHhQuickFilter('PD_UNALLOCATED')" class="px-3 py-1.5 rounded-xl font-extrabold border transition cursor-pointer bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50">⏳ Đã PD chưa bố trí vốn (153 hộ)</button><button type="button" onclick="setTransferHhQuickFilter('CAP_UNPAID')" class="px-3 py-1.5 rounded-xl font-extrabold border transition cursor-pointer bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50">🏦 Đã bố trí vốn chờ chi (0 hộ)</button></div>
-
-          <div class="flex flex-wrap items-center gap-2 text-xs pt-1 border-t border-slate-100">
-            <div class="relative flex-1 min-w-[220px]">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" class="lucide lucide-search w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
-              <input type="text" id="tr-search-input" oninput="transferPage=1; renderTransferSheet()" placeholder="Tìm tên chủ hộ, SĐT, Tờ/Thửa, đợt bố trí..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-slate-300 font-semibold outline-none focus:border-indigo-500">
-            </div>
-            <select id="tr-gd-filter" onchange="transferPage=1; renderTransferSheet()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white font-bold"><option value="ALL">Tất cả Giai đoạn</option><option value="GĐ 1">GĐ 1</option><option value="GĐ 2">GĐ 2</option><option value="GĐ 3">GĐ 3</option><option value="GĐ 4">GĐ 4</option><option value="GĐ 5">GĐ 5</option></select>
-            <select id="tr-round-filter" onchange="transferPage=1; renderTransferSheet()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white font-bold"><option value="ALL">Tất cả đợt bố trí vốn</option><option value="đợt 1">đợt 1</option><option value="đợt 3">đợt 3</option><option value="đợt 4">đợt 4</option><option value="đợt 8">đợt 8</option><option value="đợt 9">đợt 9</option><option value="đợt 11">đợt 11</option><option value="đợt 14">đợt 14</option><option value="đợt 15">đợt 15</option><option value="đợt 16">đợt 16</option><option value="đợt 17">đợt 17</option><option value="đợt 18">đợt 18</option><option value="Đợt 16">Đợt 16</option><option value="Đợt 17">Đợt 17</option><option value="Đợt 18">Đợt 18</option><option value="Đợt 19">Đợt 19</option><option value="Đợt 20">Đợt 20</option><option value="Đợt 21">Đợt 21</option><option value="Đợt 22">Đợt 22</option><option value="Đợt 23">Đợt 23</option><option value="Đợt 24">Đợt 24</option><option value="Đợt 25">Đợt 25</option><option value="Đợt 26">Đợt 26</option><option value="Đợt 27">Đợt 27</option><option value="Đợt 28">Đợt 28</option><option value="Đợt 29">Đợt 29</option><option value="Đợt 30">Đợt 30</option><option value="Đợt 31">Đợt 31</option><option value="Đợt 32">Đợt 32</option><option value="Đợt 33">Đợt 33</option><option value="Đợt 34">Đợt 34</option><option value="Đợt 35">Đợt 35</option><option value="Đợt 36">Đợt 36</option><option value="Đợt 37">Đợt 37</option><option value="Đợt 38">Đợt 38</option><option value="Đợt 39">Đợt 39</option><option value="Đợt 40">Đợt 40</option><option value="Đợt 41">Đợt 41</option><option value="Đợt 42">Đợt 42</option><option value="Đợt 43">Đợt 43</option><option value="Đợt 44">Đợt 44</option><option value="Đợt 45">Đợt 45</option><option value="Đợt 46">Đợt 46</option><option value="Đợt 47">Đợt 47</option><option value="Đợt 48">Đợt 48</option><option value="Đợt 49">Đợt 49</option><option value="đợt 02">đợt 02</option><option value="Đợt 52">Đợt 52</option><option value="Đợt 53">Đợt 53</option><option value="đợt 12">đợt 12</option><option value="Đợt 56">Đợt 56</option><option value="Đợt 57">Đợt 57</option><option value="Đợt 58">Đợt 58</option><option value="Đợt 59">Đợt 59</option><option value="Đợt 60">Đợt 60</option><option value="Đợt 61">Đợt 61</option><option value="Đã bố trí vốn">Đã bố trí vốn</option></select>
-            <div class="ml-auto flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 font-extrabold text-indigo-950 tabular-nums">
-              <span>Hiển thị: <strong id="tr-total-info">290 hộ</strong></span>
-              <span>•</span>
-              <span>Vốn bố trí: <strong id="tr-filtered-cap-sum">206.519.395.789 đ</strong></span>
-            </div>
-          </div>
-
-          <div id="transfer-batch-toolbar" class="bg-indigo-900 text-white rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-extrabold">Đã chọn <span id="tr-selected-count" class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">1</span> hộ gia đình</span>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <select id="tr-batch-round-select" class="px-2.5 py-1 rounded-lg bg-white text-slate-900 font-extrabold text-xs"><option value="đợt 1">Gán đợt 1</option><option value="đợt 3">Gán đợt 3</option><option value="đợt 4">Gán đợt 4</option><option value="đợt 8">Gán đợt 8</option><option value="đợt 9">Gán đợt 9</option><option value="đợt 11">Gán đợt 11</option><option value="đợt 14">Gán đợt 14</option><option value="đợt 15">Gán đợt 15</option><option value="đợt 16">Gán đợt 16</option><option value="đợt 17">Gán đợt 17</option><option value="đợt 18">Gán đợt 18</option><option value="Đợt 16">Gán Đợt 16</option><option value="Đợt 17">Gán Đợt 17</option><option value="Đợt 18">Gán Đợt 18</option><option value="Đợt 19">Gán Đợt 19</option><option value="Đợt 20">Gán Đợt 20</option><option value="Đợt 21">Gán Đợt 21</option><option value="Đợt 22">Gán Đợt 22</option><option value="Đợt 23">Gán Đợt 23</option><option value="Đợt 24">Gán Đợt 24</option><option value="Đợt 25">Gán Đợt 25</option><option value="Đợt 26">Gán Đợt 26</option><option value="Đợt 27">Gán Đợt 27</option><option value="Đợt 28">Gán Đợt 28</option><option value="Đợt 29">Gán Đợt 29</option><option value="Đợt 30">Gán Đợt 30</option><option value="Đợt 31">Gán Đợt 31</option><option value="Đợt 32">Gán Đợt 32</option><option value="Đợt 33">Gán Đợt 33</option><option value="Đợt 34">Gán Đợt 34</option><option value="Đợt 35">Gán Đợt 35</option><option value="Đợt 36">Gán Đợt 36</option><option value="Đợt 37">Gán Đợt 37</option><option value="Đợt 38">Gán Đợt 38</option><option value="Đợt 39">Gán Đợt 39</option><option value="Đợt 40">Gán Đợt 40</option><option value="Đợt 41">Gán Đợt 41</option><option value="Đợt 42">Gán Đợt 42</option><option value="Đợt 43">Gán Đợt 43</option><option value="Đợt 44">Gán Đợt 44</option><option value="Đợt 45">Gán Đợt 45</option><option value="Đợt 46">Gán Đợt 46</option><option value="Đợt 47">Gán Đợt 47</option><option value="Đợt 48">Gán Đợt 48</option><option value="Đợt 49">Gán Đợt 49</option><option value="đợt 02">Gán đợt 02</option><option value="Đợt 52">Gán Đợt 52</option><option value="Đợt 53">Gán Đợt 53</option><option value="đợt 12">Gán đợt 12</option><option value="Đợt 56">Gán Đợt 56</option><option value="Đợt 57">Gán Đợt 57</option><option value="Đợt 58">Gán Đợt 58</option><option value="Đợt 59">Gán Đợt 59</option><option value="Đợt 60">Gán Đợt 60</option><option value="Đợt 61">Gán Đợt 61</option><option value="Đã bố trí vốn">Gán Đã bố trí vốn</option></select>
-              <button type="button" onclick="batchAssignRoundToSelectedHouseholds()" class="px-3 py-1 rounded-lg bg-sky-400 text-slate-950 font-extrabold cursor-pointer">🏷️ Gán đợt đã chọn</button>
-              <button type="button" onclick="batchSetCapitalEqualsPaid()" class="px-3 py-1 rounded-lg bg-teal-400 text-slate-950 font-extrabold cursor-pointer">💰 Vốn = Đã chi trả</button>
-              <button type="button" onclick="batchSetCapitalEqualsPd()" class="px-3 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold cursor-pointer">⚡ Vốn = 100% PD PABT</button>
-              <button type="button" onclick="clearTransferSelection()" class="px-2.5 py-1 rounded-lg bg-white/15 font-bold cursor-pointer">Bỏ chọn</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse tabular-nums">
-            <thead>
-              <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-extrabold text-slate-700">
-                <th class="transfer-edit-control py-2.5 px-3 w-9">
-                  <input type="checkbox" id="tr-select-all" onchange="toggleSelectAllTransfer(this.checked)" class="rounded border-slate-300 text-indigo-600 cursor-pointer">
-                </th>
-                <th class="py-2.5 px-2 w-10 text-center">STT</th>
-                <th class="py-2.5 px-3 whitespace-nowrap">Hộ gia đình (Chủ sử dụng &amp; Các thửa)</th>
-                <th class="py-2.5 px-3 text-right whitespace-nowrap">Tổng giá trị PD PABT</th>
-                <th class="py-2.5 px-3 text-right whitespace-nowrap">Số tiền đã bố trí vốn (VNĐ)</th>
-                <th class="py-2.5 px-3 whitespace-nowrap">Đợt bố trí vốn</th>
-                <th class="py-2.5 px-3 text-right whitespace-nowrap">Đã chi trả cho hộ</th>
-                <th class="py-2.5 px-3 text-right whitespace-nowrap">Còn lại / Trạng thái</th>
-                <th class="py-2.5 px-3 text-center whitespace-nowrap">Thao tác</th>
-              </tr>
-            </thead>
-            <tbody id="transfer-table-tbody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-
-        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 text-xs">
-          <span class="text-slate-500 font-semibold">Bấm vào dòng hộ gia đình hoặc nút "▼ Thửa" để xem và nhập chi tiết từng thửa đất thuộc hộ</span>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="changeTransferPage(-1)" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-bold cursor-pointer">← Trước</button>
-            <span id="tr-page-info" class="font-extrabold text-slate-800 px-2">Trang 1 / 10</span>
-            <button type="button" onclick="changeTransferPage(1)" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-bold cursor-pointer">Sau →</button>
-          </div>
-        </div>
-      </div>
-
       <!-- BẢNG 3: BÁO CÁO TIỀN CÔNG TY CHUYỂN TỚI, CHI CHO HỘ DÂN NÀO & CÒN DƯ CUỐI THÁNG THEO TỪNG THÁNG -->
       <div id="monthly-cashflow-card" class="bg-white rounded-2xl border border-sky-200/90 shadow-sm overflow-hidden">
         <div class="p-3.5 sm:p-4 bg-gradient-to-r from-sky-50/95 via-blue-50/90 to-slate-50 border-b border-sky-200 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2 py-0.5 rounded-md bg-sky-700 text-white font-extrabold text-[11px]">BẢNG 3 • BÁO CÁO THÁNG</span>
+                <span class="px-2 py-0.5 rounded-md bg-sky-700 text-white font-extrabold text-[11px]">BẢNG 2 • BÁO CÁO THÁNG</span>
                 <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Báo cáo Tiền Công ty chuyển tới — Chi cho những hộ dân nào — Cuối tháng còn dư</h3>
               </div>
               <p class="text-[11px] text-slate-600 mt-0.5">Tổng hợp dòng tiền lũy kế theo từng tháng (Tồn đầu tháng + Công ty chuyển tới − Đã chi trả cho các hộ = Còn dư cuối tháng)</p>
@@ -1288,7 +1211,7 @@
           <textarea id="zalo-report-textarea" rows="19" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3.5 font-mono text-[11px] sm:text-xs leading-relaxed text-slate-900 outline-none focus:border-sky-500 whitespace-pre overflow-x-auto"></textarea>
         </div>
       </div>
-
+    
       <!-- MỤC II TRONG TAB BÁO CÁO ZALO: BÁO CÁO DÒNG TIỀN & CHI TRẢ THEO TỪNG THÁNG -->
       <div class="bg-white rounded-2xl border border-sky-200/90 shadow-sm p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1298,7 +1221,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="switchMainTab('transfer'); setTimeout(()=>document.getElementById('monthly-cashflow-card')?.scrollIntoView({behavior:'smooth'}), 80);" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer">
-              🔍 Mở bảng chi tiết từng tháng ở Tab 4
+              🔍 Mở bảng chi tiết từng tháng ở Tab 4 (Chi trả BT&HT)
             </button>
             <button type="button" onclick="copyMonthlyReportTsv()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm cursor-pointer">
               📊 Copy dạng Bảng
@@ -1415,6 +1338,50 @@
     </div>
 
     <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs">
+      <!-- Phần 0: Hồ sơ PDF của thửa (Google Drive tự động + Thư mục máy + Offline) -->
+      <div id="pdfdocs-section" class="pdfdocs-section">
+        <div class="pdfdocs-head">
+          <h4 class="pdfdocs-title">📄 Hồ sơ PDF của thửa <span id="pdfdocs-count" class="pdfdocs-count">Chưa có</span></h4>
+          <div class="pdfdocs-head-actions">
+            <button type="button" class="pdfdocs-btn admin-only-control" onclick="pdfDocsOpenDriveFolder()" title="Mở thư mục Google Drive tổng chứa hồ sơ PDF">☁️ Mở Drive</button>
+            <button type="button" id="pdfdocs-btn-sync-drive" class="pdfdocs-btn admin-only-control pdfdocs-hidden" onclick="pdfDocsSyncDriveNow()" title="Cập nhật danh sách PDF mới từ Google Drive">🔄 Đồng bộ Drive</button>
+            <button type="button" class="pdfdocs-btn pdfdocs-btn-primary" onclick="pdfDocsOpenFirst()">👁 Đọc hồ sơ</button>
+          </div>
+        </div>
+        <div id="pdfdocs-list" class="pdfdocs-list"></div>
+        <details class="pdfdocs-settings admin-only-control">
+          <summary>⚙️ Kết nối Google Drive &amp; Thư mục PDF</summary>
+          <p id="pdfdocs-library-status" class="pdfdocs-status"></p>
+
+          <!-- Khối đồng bộ Google Drive tự động -->
+          <div class="pdfdocs-gdrive-box">
+            <div class="pdfdocs-gdrive-title">☁️ Tự động đồng bộ từ Google Drive (máy tính &amp; điện thoại)</div>
+            <input type="url" id="pdfdocs-gdrive-script-url" class="pdfdocs-input" placeholder="Dán link Google Apps Script Web App (https://script.google.com/macros/s/.../exec)">
+            <input type="text" id="pdfdocs-gdrive-folder-id" class="pdfdocs-input" placeholder="(Tùy chọn) Link hoặc ID thư mục Google Drive nếu muốn ghi đè mặc định">
+            <div class="pdfdocs-actions">
+              <button type="button" class="pdfdocs-btn pdfdocs-btn-emerald" onclick="pdfDocsSaveAndSyncDrive()">☁️ Lưu &amp; Đồng bộ Drive</button>
+              <button type="button" class="pdfdocs-btn" onclick="pdfDocsCopyAppsScript()">📋 Copy mã Apps Script</button>
+              <button type="button" id="pdfdocs-btn-disconnect-drive" class="pdfdocs-btn pdfdocs-btn-danger pdfdocs-hidden" onclick="pdfDocsDisconnectDrive()">Ngắt Drive</button>
+            </div>
+          </div>
+
+          <!-- Danh sách các thư mục PDF trên máy đã lưu -->
+          <div id="pdfdocs-dir-list" class="pdfdocs-dir-list pdfdocs-hidden"></div>
+
+          <!-- Khối thư mục máy tính / lưu offline -->
+          <div class="pdfdocs-actions">
+            <button type="button" class="pdfdocs-btn pdfdocs-btn-primary" onclick="pdfDocsConnectFolder()">📁 Thêm thư mục PDF trên máy</button>
+            <button type="button" id="pdfdocs-btn-regrant" class="pdfdocs-btn pdfdocs-btn-warn pdfdocs-hidden" onclick="pdfDocsRegrantFolder()">🔓 Mở lại tất cả thư mục</button>
+            <button type="button" class="pdfdocs-btn" onclick="pdfDocsRescan()">🔄 Quét lại</button>
+            <button type="button" class="pdfdocs-btn" onclick="pdfDocsPickStoreFiles(false)" title="Lưu PDF vào bộ nhớ trình duyệt để xem khi mất mạng">💾 Lưu PDF offline</button>
+            <button type="button" class="pdfdocs-btn" onclick="pdfDocsPickStoreFiles(true)" title="Chọn PDF bất kỳ và gắn cố định cho thửa đang mở">📎 Gắn PDF cho thửa này</button>
+            <button type="button" id="pdfdocs-btn-disconnect" class="pdfdocs-btn pdfdocs-btn-danger pdfdocs-hidden" onclick="pdfDocsDisconnectFolder()">Gỡ hết thư mục máy</button>
+          </div>
+          <label class="pdfdocs-auto"><input type="checkbox" id="pdfdocs-auto-open" onchange="pdfDocsToggleAutoOpen(this.checked)"> Tự mở PDF mỗi khi vào thửa có hồ sơ</label>
+          <p class="pdfdocs-hint">Nhận diện tự động theo tên file/thư mục: <code>5-37</code>, <code>(5-46)</code>, <code>T5_Th37</code>, <code>Tờ 5 Thửa 37</code>, hoặc thư mục mang tên chủ sử dụng. Khi bạn tải PDF mới lên thư mục Google Drive, web sẽ tự cập nhật.</p>
+        </details>
+      </div>
+
       <!-- Phần 1: Thông tin hành chính thửa đất -->
       <div class="space-y-3">
         <h4 class="font-extrabold text-slate-900 uppercase tracking-wider text-[11px] border-b border-slate-200 pb-1.5">I. Thông tin thửa đất &amp; Chủ sử dụng</h4>
@@ -1633,34 +1600,6 @@
           <div id="drawer-money-diff-note" class="text-right text-[11px] font-extrabold text-rose-600"></div>
         </div>
 
-        <!-- Bố trí vốn phân bổ riêng cho thửa -->
-        <div class="p-3 rounded-xl border border-indigo-200 bg-indigo-50/30 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-extrabold text-indigo-950">Phân bổ vốn riêng cho thửa (Sheet 4)</span>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="fillCapitalEqualsPaid()" class="drawer-edit-btn px-2 py-1 rounded-lg bg-teal-100 text-teal-900 font-bold text-[11px] cursor-pointer">= Đã chi</button>
-              <button type="button" onclick="fillCapitalEqualsPd()" class="drawer-edit-btn px-2 py-1 rounded-lg bg-indigo-100 text-indigo-900 font-bold text-[11px] cursor-pointer">= Đủ PD</button>
-              <button type="button" onclick="addDrawerRound('Chuyển tiền chi trả')" class="drawer-edit-btn px-2 py-1 rounded-lg bg-indigo-600 text-white font-bold text-[11px] cursor-pointer">+ Đợt vốn</button>
-            </div>
-          </div>
-          <div id="rounds-box-Chuyển tiền chi trả" class="space-y-1.5">
-        <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 bg-white p-1.5 rounded-lg border border-slate-200">
-          <span class="px-2 py-1 rounded bg-slate-100 text-slate-700 font-extrabold text-[10px] shrink-0">Đợt 1</span>
-          <input type="text" value="Đã bố trí vốn" oninput="updateDrawerRoundField('Chuyển tiền chi trả', 0, 'note', this.value)" placeholder="Số QĐ / Thông báo / Ngày tháng..." class="flex-1 min-w-[160px] px-2 py-1 rounded border border-slate-200 text-xs font-semibold">
-          
-            <input type="text" value="704.282.450" oninput="formatCurrencyInput(this); updateDrawerRoundField('Chuyển tiền chi trả', 0, 'money', this.value)" placeholder="Số tiền VNĐ" class="w-36 text-right px-2 py-1 rounded border border-amber-200 bg-amber-50/40 text-xs font-extrabold text-slate-900">
-          
-          
-            <button type="button" onclick="removeDrawerRound('Chuyển tiền chi trả', 0)" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold cursor-pointer">×</button>
-          
-        </div>
-      </div>
-          <div class="flex items-center justify-between gap-2 pt-1">
-            <label class="font-bold text-indigo-900">Tổng vốn phân bổ thửa (VNĐ):</label>
-            <input type="text" id="f-capital-money" oninput="formatCurrencyInput(this); onDrawerTotalMoneyManualChange('Chuyển tiền chi trả')" placeholder="0" class="w-44 text-right px-3 py-1.5 rounded-lg border border-indigo-300 bg-white font-extrabold text-indigo-950">
-          </div>
-        </div>
-
         <!-- 10. Bàn giao MB (Tách làm 2 ngày: Bàn giao trên biên bản & Bàn giao thực tế) -->
         <div class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/30 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1754,6 +1693,31 @@
   </aside>
 
   <!-- ===================================================================== -->
+  <!-- TRÌNH XEM HỒ SƠ PDF THEO THỬA (Google Drive & PDF cục bộ)             -->
+  <!-- ===================================================================== -->
+  <div id="pdfdocs-viewer" class="pdfdocs-viewer pdfdocs-hidden">
+    <div class="pdfdocs-viewer-bar">
+      <div class="pdfdocs-viewer-info">
+        <div id="pdfdocs-viewer-title" class="pdfdocs-viewer-title">Hồ sơ PDF</div>
+        <div id="pdfdocs-viewer-sub" class="pdfdocs-viewer-sub"></div>
+      </div>
+      <div class="pdfdocs-viewer-tools">
+        <select id="pdfdocs-viewer-select" class="pdfdocs-viewer-select pdfdocs-hidden" onchange="pdfDocsViewerSelect(this.value)"></select>
+        <button type="button" class="pdfdocs-vbtn" onclick="pdfDocsViewerGoParcel(-1)" title="Thửa trước">← Thửa</button>
+        <button type="button" class="pdfdocs-vbtn" onclick="pdfDocsViewerGoParcel(1)" title="Thửa sau">Thửa →</button>
+        <button type="button" class="pdfdocs-vbtn pdfdocs-local-zoom" onclick="pdfDocsZoom(-0.25)" title="Thu nhỏ">−</button>
+        <span id="pdfdocs-viewer-zoom" class="pdfdocs-viewer-zoom pdfdocs-local-zoom">100%</span>
+        <button type="button" class="pdfdocs-vbtn pdfdocs-local-zoom" onclick="pdfDocsZoom(0.25)" title="Phóng to">+</button>
+        <button type="button" class="pdfdocs-vbtn" onclick="pdfDocsOpenInNewTab()" title="Mở ở tab mới (tìm kiếm, tải về, in)">↗</button>
+        <button type="button" class="pdfdocs-vbtn pdfdocs-vbtn-close" onclick="pdfDocsCloseViewer()" title="Đóng (Esc)">✕</button>
+      </div>
+    </div>
+    <div id="pdfdocs-viewer-pages" class="pdfdocs-viewer-pages"></div>
+  </div>
+  <input type="file" id="pdfdocs-input-folder" class="pdfdocs-hidden" webkitdirectory directory multiple>
+  <input type="file" id="pdfdocs-input-store" class="pdfdocs-hidden" accept="application/pdf,.pdf,image/*" multiple>
+
+  <!-- ===================================================================== -->
   <!-- MODAL XÁC THỰC QUYỀN CHỦ SỞ HỮU                                      -->
   <!-- ===================================================================== -->
   <div id="admin-auth-backdrop" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 items-center justify-center p-4 hidden">
@@ -1761,7 +1725,7 @@
       <div class="flex items-start justify-between gap-2">
         <div>
           <h3 id="admin-modal-title" class="text-base font-extrabold text-slate-900">Mở khóa Quyền Chủ Sở Hữu</h3>
-          <p id="admin-modal-subtitle" class="text-[11px] text-slate-500 mt-0.5">Nhập mật khẩu Chủ sở hữu để bật quyền chỉnh sửa, nạp Excel và bố trí vốn.</p>
+          <p id="admin-modal-subtitle" class="text-[11px] text-slate-500 mt-0.5">Nhập mật khẩu Chủ sở hữu để bật quyền chỉnh sửa và nạp Excel.</p>
         </div>
         <button type="button" onclick="closeAdminAuthModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
@@ -2182,14 +2146,14 @@
     <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden">
       <div class="px-5 py-4 bg-gradient-to-r from-emerald-900 to-teal-900 text-white flex items-center justify-between">
         <div>
-          <h3 class="text-sm font-extrabold">Đồng bộ Google Sheet — Bố trí vốn &amp; Chi tiền</h3>
+          <h3 class="text-sm font-extrabold">Đồng bộ Google Sheet — Chi trả BT&amp;HT &amp; Chuyển tiền</h3>
           <p class="text-[11px] text-emerald-200 mt-0.5">Tự động nạp danh sách các đợt Công ty chuyển tiền (Bảng 1)</p>
         </div>
         <button type="button" onclick="closeTransferGoogleSheetModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer">✕</button>
       </div>
       <div class="p-5 space-y-3.5 text-xs">
         <div>
-          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Link Google Sheet (Đã cố định nguồn dữ liệu Bố trí vốn)</label>
+          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Link Google Sheet (Đã cố định nguồn dữ liệu Chuyển tiền)</label>
           <input type="url" id="transfer-gsheet-url-input" value="https://docs.google.com/spreadsheets/d/1w-mmPRZ6if0DtT4xeNUIcKXa5H4FvpdmWqZx_bMeXN4/edit?gid=1635048306#gid=1635048306" readonly class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/60 text-emerald-950 font-semibold outline-none cursor-not-allowed">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2233,4 +2197,6 @@
   <script src="./js/excel-gsheet.js" defer></script>
   <script src="./js/map.js" defer></script>
   <script src="./js/init-pwa.js" defer></script>
+  <script src="./data/gdrive-pdfs.js" defer></script>
+  <script src="./js/pdf-docs.js" defer></script>
 </body></html>

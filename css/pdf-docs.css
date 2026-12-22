@@ -1,0 +1,147 @@
+/* =========================================================================
+   HỒ SƠ PDF THEO THỬA — giao diện (Google Drive + Thư mục máy + Offline)
+   ========================================================================= */
+.pdfdocs-hidden { display: none !important; }
+
+.pdfdocs-section {
+  border: 1px solid #bae6fd;
+  background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pdfdocs-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pdfdocs-head-actions { display: flex; align-items: center; gap: 6px; }
+.pdfdocs-title {
+  margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .05em;
+  text-transform: uppercase; color: #0c4a6e; display: flex; align-items: center; gap: 6px;
+}
+.pdfdocs-count {
+  text-transform: none; letter-spacing: 0; font-weight: 800; font-size: 10px;
+  padding: 1px 8px; border-radius: 999px; background: #0369a1; color: #fff;
+}
+.pdfdocs-list { display: flex; flex-direction: column; gap: 6px; }
+.pdfdocs-empty { font-size: 11px; color: #475569; line-height: 1.5; }
+.pdfdocs-empty code, .pdfdocs-hint code {
+  background: #e0f2fe; color: #075985; padding: 0 4px; border-radius: 4px; font-size: 10.5px;
+}
+.pdfdocs-item { display: flex; align-items: stretch; gap: 6px; }
+.pdfdocs-item-main {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; text-align: left;
+  background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 6px 10px; cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+}
+.pdfdocs-item-main:hover { border-color: #0284c7; box-shadow: 0 2px 8px rgba(2, 132, 199, .15); }
+.pdfdocs-item-active .pdfdocs-item-main { border-color: #059669; box-shadow: 0 0 0 2px rgba(5, 150, 105, .25); }
+.pdfdocs-item-icon { font-size: 18px; }
+.pdfdocs-item-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pdfdocs-item-name { font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pdfdocs-item-path { font-size: 10px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pdfdocs-item-del {
+  border: 1px solid #fecdd3; background: #fff1f2; color: #be123c; border-radius: 10px;
+  padding: 0 10px; font-weight: 800; cursor: pointer;
+}
+.pdfdocs-item-del:hover { background: #e11d48; color: #fff; }
+.pdfdocs-tag { flex-shrink: 0; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.pdfdocs-tag-parcel { background: #d1fae5; color: #065f46; }
+.pdfdocs-tag-manual { background: #e0e7ff; color: #3730a3; }
+.pdfdocs-tag-owner { background: #fef3c7; color: #92400e; }
+
+.pdfdocs-settings { border-top: 1px dashed #bae6fd; padding-top: 6px; }
+.pdfdocs-settings summary { cursor: pointer; font-weight: 800; color: #0369a1; font-size: 11px; }
+.pdfdocs-status { margin: 6px 0; font-size: 11px; color: #334155; line-height: 1.5; }
+.pdfdocs-warn { color: #b45309; font-weight: 800; }
+
+.pdfdocs-gdrive-box {
+  background: #fff; border: 1px solid #bae6fd; border-radius: 10px;
+  padding: 8px 10px; margin: 6px 0 8px; display: flex; flex-direction: column; gap: 6px;
+}
+.pdfdocs-gdrive-title { font-size: 11px; font-weight: 800; color: #0c4a6e; }
+.pdfdocs-input {
+  width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #cbd5e1;
+  border-radius: 8px; font-size: 11px; color: #0f172a; background: #f8fafc;
+}
+.pdfdocs-input:focus { outline: none; border-color: #0284c7; background: #fff; }
+
+.pdfdocs-dir-list { display: flex; flex-direction: column; gap: 5px; margin: 6px 0 8px; }
+.pdfdocs-dir-chip {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: #fff; border: 1px solid #cbd5e1; border-radius: 9px; padding: 5px 8px; font-size: 11px; color: #0f172a;
+}
+.pdfdocs-dir-chip-warn { border-color: #fbbf24; background: #fffbeb; }
+.pdfdocs-dir-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pdfdocs-dir-btns { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.pdfdocs-dir-act {
+  border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 6px;
+  padding: 2px 7px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+}
+.pdfdocs-dir-act-warn { background: #f59e0b; border-color: #f59e0b; color: #fff; }
+.pdfdocs-dir-act-warn:hover { background: #d97706; }
+.pdfdocs-dir-act-del { color: #be123c; border-color: #fecdd3; background: #fff1f2; }
+.pdfdocs-dir-act-del:hover { background: #e11d48; color: #fff; }
+
+.pdfdocs-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.pdfdocs-btn {
+  border: 1px solid #cbd5e1; background: #fff; color: #0f172a; border-radius: 10px;
+  padding: 6px 10px; font-weight: 700; font-size: 11px; cursor: pointer; white-space: nowrap;
+}
+.pdfdocs-btn:hover { background: #f1f5f9; }
+.pdfdocs-btn-primary { background: #0369a1; border-color: #0369a1; color: #fff; }
+.pdfdocs-btn-primary:hover { background: #075985; }
+.pdfdocs-btn-emerald { background: #059669; border-color: #059669; color: #fff; }
+.pdfdocs-btn-emerald:hover { background: #047857; }
+.pdfdocs-btn-warn { background: #f59e0b; border-color: #f59e0b; color: #fff; }
+.pdfdocs-btn-warn:hover { background: #d97706; }
+.pdfdocs-btn-danger { color: #be123c; border-color: #fecdd3; }
+.pdfdocs-auto { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-weight: 700; color: #0f172a; cursor: pointer; }
+.pdfdocs-hint { margin: 6px 0 0; font-size: 10.5px; color: #64748b; line-height: 1.5; }
+
+/* ---------- Trình xem PDF ---------- */
+.pdfdocs-viewer {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; flex-direction: column;
+  background: #1e293b; color: #fff;
+}
+@media (min-width: 1280px) {
+  .pdfdocs-viewer { right: 56rem; border-right: 2px solid #0f172a; box-shadow: 8px 0 30px rgba(0, 0, 0, .35); }
+}
+.pdfdocs-viewer-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 12px; background: #0f172a; border-bottom: 1px solid #334155;
+}
+.pdfdocs-viewer-info { min-width: 0; flex: 1 1 200px; }
+.pdfdocs-viewer-title { font-weight: 800; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pdfdocs-viewer-sub { font-size: 11px; color: #6ee7b7; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pdfdocs-viewer-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.pdfdocs-viewer-select {
+  max-width: 200px; background: #1e293b; color: #fff; border: 1px solid #475569;
+  border-radius: 8px; padding: 5px 6px; font-size: 11px;
+}
+.pdfdocs-vbtn {
+  background: rgba(255, 255, 255, .1); color: #fff; border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
+.pdfdocs-vbtn:hover { background: rgba(255, 255, 255, .22); }
+.pdfdocs-vbtn-close:hover { background: #e11d48; }
+.pdfdocs-viewer-zoom { min-width: 42px; text-align: center; font-size: 11px; font-weight: 800; color: #cbd5e1; }
+.pdfdocs-viewer-pages {
+  flex: 1; overflow: auto; padding: 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+.pdfdocs-viewer-pages-iframe { padding: 0; overflow: hidden; }
+.pdfdocs-page { position: relative; background: #fff; box-shadow: 0 4px 18px rgba(0, 0, 0, .45); }
+.pdfdocs-page canvas { display: block; }
+.pdfdocs-page-label {
+  position: absolute; right: 6px; bottom: 6px; font-size: 10px; font-weight: 800;
+  background: rgba(15, 23, 42, .7); color: #fff; padding: 1px 6px; border-radius: 6px;
+}
+.pdfdocs-viewer-msg { margin-top: 40px; font-size: 14px; font-weight: 700; color: #cbd5e1; text-align: center; max-width: 420px; line-height: 1.6; }
+.pdfdocs-viewer-iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+.pdfdocs-img-wrap { width: 100%; display: flex; justify-content: center; align-items: flex-start; }
+.pdfdocs-viewer-img {
+  max-width: none; width: 100%; height: auto; border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .5); background: #0f172a;
+}

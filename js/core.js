@@ -507,7 +507,7 @@
         `;
       } else if (mode === 'UNLOCK') {
         titleEl.textContent = 'Mở khóa Quyền Chủ Sở Hữu';
-        subEl.textContent = 'Nhập mật khẩu Chủ sở hữu để bật quyền chỉnh sửa, nạp Excel và bố trí vốn.';
+        subEl.textContent = 'Nhập mật khẩu Chủ sở hữu để bật quyền chỉnh sửa và nạp Excel.';
         bodyEl.innerHTML = `
           <div>
             <label class="block font-bold text-slate-700 mb-1">Mật khẩu Chủ sở hữu:</label>
@@ -1021,7 +1021,7 @@
     // =========================================================================
     function switchMainTab(tabName) {
       currentMainTab = tabName;
-      const tabs = ['dashboard', 'parcels', 'households', 'transfer', 'zalo', 'map'];
+      const tabs = ['dashboard', 'parcels', 'households', 'transfer', 'map', 'zalo'];
       tabs.forEach(t => {
         const viewEl = document.getElementById(`view-${t}`);
         const btnEl = document.getElementById(`tab-btn-${t}`);
@@ -1045,10 +1045,10 @@
       } else if (tabName === 'transfer') {
         populateTransferFilterOptions();
         renderTransferSheet();
-      } else if (tabName === 'zalo') {
-        generateZaloReport();
       } else if (tabName === 'map') {
         if (typeof initOrRefreshGpmbMap === 'function') initOrRefreshGpmbMap();
+      } else if (tabName === 'zalo') {
+        generateZaloReport();
       }
       if (window.lucide) lucide.createIcons();
     }

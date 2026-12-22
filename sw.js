@@ -1,13 +1,15 @@
-const CACHE_NAME = 'cvtt-dong-xoai-pwa-v13';
+const CACHE_NAME = 'cvtt-dong-xoai-pwa-v24';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './css/app.css',
+  './css/pdf-docs.css',
   './assets/masterplan-bg.jpg',
   './assets/author-avatar.png',
   './data/published-data.json',
   './data/published-data.js',
+  './data/gdrive-pdfs.js',
   './maps/cvtt-dong-xoai-parcels.geojson',
   './maps/cvtt-dong-xoai-parcels.js',
   './maps/cvtt-dong-xoai-boundaries.js',
@@ -21,6 +23,9 @@ const CORE_ASSETS = [
   './js/excel-gsheet.js',
   './js/map.js',
   './js/init-pwa.js',
+  './js/pdf-docs.js',
+  './js/vendor/pdf.min.js',
+  './js/vendor/pdf.worker.min.js',
   './icon-192.png',
   './icon-512.png',
   './maskable-192.png',

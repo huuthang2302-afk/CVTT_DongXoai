@@ -3,30 +3,30 @@
 // =========================================================================
 
 const MAP_STATUS_DEFS = [
-  { key: 'HT',        label: 'Hoàn thành GPMB',        color: '#10b981', border: '#064e3b', fillOpacity: 0.80 },
-  { key: 'BGMB',      label: 'Đã Bàn giao MB',         color: '#06b6d4', border: '#164e63', fillOpacity: 0.78 },
-  { key: 'PAID',      label: 'Đã chi trả BT',          color: '#3b82f6', border: '#1e3a8a', fillOpacity: 0.78 },
-  { key: 'CC',        label: 'Cưỡng chế THĐ',          color: '#ef4444', border: '#7f1d1d', fillOpacity: 0.86 },
-  { key: 'QD',        label: 'Đã có QĐTHĐ',            color: '#f97316', border: '#7c2d12', fillOpacity: 0.78 },
-  { key: 'PD',        label: 'Đã PD PABT',             color: '#eab308', border: '#713f12', fillOpacity: 0.78 },
-  { key: 'XD',        label: 'Đã Xét duyệt / Vị trí',  color: '#a855f7', border: '#581c87', fillOpacity: 0.74 },
-  { key: 'KK',        label: 'Đã Kiểm kê',             color: '#ec4899', border: '#831843', fillOpacity: 0.76 },
-  { key: 'TB',        label: 'Đã Trích lục / TB THĐ',  color: '#38bdf8', border: '#0c4a6e', fillOpacity: 0.74 },
-  { key: 'NEW',       label: 'Chưa có thông tin CSDĐ', color: '#cbd5e1', border: '#334155', fillOpacity: 0.60 },
-  { key: 'UNMATCHED', label: 'Ngoài bảng GPMB',        color: '#e2e8f0', border: '#64748b', fillOpacity: 0.25 }
+  { key: 'HT',        label: 'Hoàn thành GPMB',        color: '#059669', border: '#064e3b', fillOpacity: 0.74 },
+  { key: 'BGMB',      label: 'Đã Bàn giao MB',         color: '#0d9488', border: '#115e59', fillOpacity: 0.70 },
+  { key: 'PAID',      label: 'Đã chi trả BT',          color: '#2563eb', border: '#1e3a8a', fillOpacity: 0.68 },
+  { key: 'CC',        label: 'Cưỡng chế THĐ',          color: '#dc2626', border: '#7f1d1d', fillOpacity: 0.76 },
+  { key: 'QD',        label: 'Đã có QĐTHĐ',            color: '#ea580c', border: '#7c2d12', fillOpacity: 0.66 },
+  { key: 'PD',        label: 'Đã PD PABT',             color: '#d97706', border: '#78350f', fillOpacity: 0.64 },
+  { key: 'XD',        label: 'Đã Xét duyệt / Vị trí',  color: '#7c3aed', border: '#4c1d95', fillOpacity: 0.58 },
+  { key: 'KK',        label: 'Đã Kiểm kê',             color: '#4f46e5', border: '#312e81', fillOpacity: 0.58 },
+  { key: 'TB',        label: 'Đã Trích lục / TB THĐ',  color: '#0284c7', border: '#0c4a6e', fillOpacity: 0.56 },
+  { key: 'NEW',       label: 'Chưa có thông tin CSDĐ', color: '#94a3b8', border: '#475569', fillOpacity: 0.45 },
+  { key: 'UNMATCHED', label: 'Ngoài bảng GPMB',        color: '#cbd5e1', border: '#64748b', fillOpacity: 0.25 }
 ];
 
 const MAP_STATUS_BY_KEY = Object.fromEntries(MAP_STATUS_DEFS.map(s => [s.key, s]));
 
-// Màu đường viền bao ngoài các giai đoạn sắc nét, sang trọng và nổi bật trên mọi nền bản đồ
+// Màu đường ranh giới các giai đoạn trong bản vẽ (tương phản cao, không che màu tiến độ thửa bên trong)
 const MAP_GD_BOUNDARY_DEFS = [
-  { key: 'GĐ 1', label: 'GĐ 1', lineColor: '#00f5d4', badgeBg: '#0f766e' },
-  { key: 'GĐ 2', label: 'GĐ 2', lineColor: '#fde047', badgeBg: '#a16207' },
+  { key: 'GĐ 1', label: 'GĐ 1', lineColor: '#22d3ee', badgeBg: '#0e7490' },
+  { key: 'GĐ 2', label: 'GĐ 2', lineColor: '#facc15', badgeBg: '#a16207' },
   { key: 'GĐ 3', label: 'GĐ 3', lineColor: '#fb923c', badgeBg: '#c2410c' },
-  { key: 'GĐ 4', label: 'GĐ 4', lineColor: '#f0abfc', badgeBg: '#7e22ce' },
-  { key: 'GĐ 5', label: 'GĐ 5', lineColor: '#fda4af', badgeBg: '#be123c' },
+  { key: 'GĐ 4', label: 'GĐ 4', lineColor: '#e879f9', badgeBg: '#7e22ce' },
+  { key: 'GĐ 5', label: 'GĐ 5', lineColor: '#fb7185', badgeBg: '#be123c' },
   { key: 'DGT',  label: 'DGT',  lineColor: '#f8fafc', badgeBg: '#334155' },
-  { key: 'DTL',  label: 'DTL',  lineColor: '#7dd3fc', badgeBg: '#0369a1' }
+  { key: 'DTL',  label: 'DTL',  lineColor: '#38bdf8', badgeBg: '#0369a1' }
 ];
 const MAP_GD_BOUNDARY_BY_KEY = Object.fromEntries(MAP_GD_BOUNDARY_DEFS.map(g => [g.key, g]));
 
@@ -272,15 +272,6 @@ function isFeatureVisibleUnderFilters(props, rec, st) {
   return matchTo && matchGd && matchStatus;
 }
 
-function getDynamicParcelStrokeWeight() {
-  const z = gpmbMapInstance ? gpmbMapInstance.getZoom() : 16;
-  if (z <= 15) return 0.75;
-  if (z === 16) return 1.05;
-  if (z === 17) return 1.4;
-  if (z === 18) return 1.75;
-  return 2.15;
-}
-
 function getParcelStyleForFeature(feature) {
   const p = feature.properties || {};
   const key = makeParcelMapKey(p.to, p.thua);
@@ -291,8 +282,8 @@ function getParcelStyleForFeature(feature) {
   const visible = isFeatureVisibleUnderFilters(p, rec, st);
   if (!visible) {
     return {
-      color: '#94a3b8',
-      weight: 0.45,
+      color: '#cbd5e1',
+      weight: 0.5,
       opacity: 0.22,
       fillColor: '#e2e8f0',
       fillOpacity: 0.04,
@@ -300,14 +291,12 @@ function getParcelStyleForFeature(feature) {
     };
   }
 
-  const strokeWeight = getDynamicParcelStrokeWeight();
-  const isBlankBg = gpmbCurrentBaseKey === 'blank';
   return {
-    color: isBlankBg ? '#0f172a' : st.border,
-    weight: strokeWeight,
-    opacity: 0.96,
+    color: st.border,
+    weight: 1.2,
+    opacity: 0.92,
     fillColor: st.color,
-    fillOpacity: isBlankBg ? Math.min(0.90, st.fillOpacity + 0.08) : st.fillOpacity,
+    fillOpacity: st.fillOpacity,
     dashArray: st.key === 'UNMATCHED' ? '3 3' : null
   };
 }
@@ -352,10 +341,9 @@ function analyzeParcelProgressDetail(rec) {
     { num: 5,  title: 'Xác định Vị trí đất',            done: doneVt,   detail: doneVt ? (rec['Vị trí'] === 'x' ? 'Đã xác định vị trí' : rec['Vị trí']) : '' },
     { num: 6,  title: 'Phê duyệt PABT',                 done: donePd,   detail: [rec['PD PABT'], pdMoney > 0 ? formatCurrency(pdMoney) : ''].filter(Boolean).join(' • ') },
     { num: 7,  title: 'Quyết định thu hồi đất (QĐTHĐ)', done: doneQd,   detail: doneQd ? rec['QĐTHĐ'] : '' },
-    { num: 8,  title: 'Bố trí vốn chi trả',             done: doneCap,  detail: [rec['Chuyển tiền chi trả'], capMoney > 0 ? formatCurrency(capMoney) : ''].filter(Boolean).join(' • ') },
-    { num: 9,  title: 'Chi trả tiền bồi thường',        done: donePaid, detail: paidParts.join(' • ') },
-    { num: 10, title: 'Bàn giao mặt bằng (BGMB)',       done: doneBg,   detail: bgParts.join(' • ') },
-    { num: 11, title: 'Hoàn thành công tác GPMB',       done: doneHt,   detail: doneHt ? rec['Hoàn thành công tác GPMB'] : '' }
+    { num: 8,  title: 'Chi trả tiền bồi thường',        done: donePaid, detail: paidParts.join(' • ') },
+    { num: 9,  title: 'Bàn giao mặt bằng (BGMB)',       done: doneBg,   detail: bgParts.join(' • ') },
+    { num: 10, title: 'Hoàn thành công tác GPMB',       done: doneHt,   detail: doneHt ? rec['Hoàn thành công tác GPMB'] : '' }
   ];
 
   const completedCount = steps.filter(s => s.done).length;
@@ -466,8 +454,15 @@ function buildParcelPopupHtml(props) {
       <div style="display:flex;gap:6px;padding-top:2px;">
         <button type="button" onclick="scrollToSelectedParcelPanel()"
           style="flex:1;padding:6px 8px;border-radius:9px;background:#f1f5f9;color:#0f172a;font-weight:800;font-size:11px;cursor:pointer;border:1px solid #cbd5e1;">
-          📋 Xem đủ 11 bước
+          📋 10 bước
         </button>
+        ${(() => {
+          const nPdf = (typeof pdfDocsGetMatchesForRecord === 'function') ? pdfDocsGetMatchesForRecord(rec).length : 0;
+          return `<button type="button" onclick="pdfDocsOpenParcelPdf(${idx})"
+            style="padding:6px 8px;border-radius:9px;background:${nPdf ? '#0369a1' : '#e2e8f0'};color:${nPdf ? '#fff' : '#334155'};font-weight:800;font-size:11px;cursor:pointer;border:none;white-space:nowrap;">
+            📄 PDF${nPdf ? ` (${nPdf})` : ''}
+          </button>`;
+        })()}
         <button type="button" onclick="openEditDrawer(${idx})"
           style="flex:1;padding:6px 8px;border-radius:9px;background:#059669;color:#fff;font-weight:800;font-size:11px;cursor:pointer;border:none;">
           ${editable ? '✏️ Cập nhật' : '👁️ Hồ sơ'}
@@ -615,15 +610,24 @@ function renderSelectedParcelSidePanel(props) {
         ${rec['Ghi chú'] ? `<div class="p-2 rounded-xl bg-rose-50 border border-rose-200 text-[11px] font-semibold text-rose-800">📝 Ghi chú: ${escapeHtml(rec['Ghi chú'])}</div>` : ''}
       </div>
 
-      <!-- Nút cập nhật nhanh -->
-      <button type="button" onclick="openEditDrawer(${idx})"
-        class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm transition cursor-pointer">
-        ${editable ? '✏️ Cập nhật tiến độ / Chỉnh sửa thửa này' : '👁️ Mở ngăn hồ sơ chi tiết'}
-      </button>
+      <!-- Nút cập nhật nhanh & đọc PDF -->
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="openEditDrawer(${idx})"
+          class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm transition cursor-pointer">
+          ${editable ? '✏️ Cập nhật thửa' : '👁️ Hồ sơ chi tiết'}
+        </button>
+        ${(() => {
+          const nPdf = (typeof pdfDocsGetMatchesForRecord === 'function') ? pdfDocsGetMatchesForRecord(rec).length : 0;
+          return `<button type="button" onclick="pdfDocsOpenParcelPdf(${idx})"
+            class="w-full py-2 px-3 rounded-xl ${nPdf ? 'bg-sky-600 hover:bg-sky-700 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300'} font-extrabold text-xs shadow-sm transition cursor-pointer">
+            📄 ${nPdf ? `Đọc PDF (${nPdf})` : 'Hồ sơ PDF'}
+          </button>`;
+        })()}
+      </div>
 
       <!-- Danh sách 11 bước GPMB -->
       <div class="space-y-1.5 pt-1 border-t border-slate-200">
-        <div class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide">Chi tiết 11 bước thực hiện GPMB</div>
+        <div class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide">Chi tiết 10 bước thực hiện GPMB</div>
         <div class="space-y-1.5 max-h-[340px] overflow-y-auto pr-1">
           ${stepsHtml}
         </div>
@@ -646,10 +650,10 @@ function selectParcelLayerOnMap(layer, openPopup = true) {
   gpmbSelectedFeatureProps = layer.feature.properties || {};
 
   layer.setStyle({
-    color: '#ffffff',
-    weight: 4.0,
+    color: '#facc15',
+    weight: 3.8,
     opacity: 1,
-    fillOpacity: 0.95
+    fillOpacity: 0.88
   });
   if (typeof layer.bringToFront === 'function') {
     layer.bringToFront();
@@ -739,25 +743,8 @@ function updateGpmbMapStatsAndLegend() {
 }
 
 function updateGpmbLabelsVisibility() {
-  if (!gpmbMapInstance) return;
-  const z = gpmbMapInstance.getZoom();
-  const mapEl = document.getElementById('gpmb-leaflet-map');
-  if (mapEl) {
-    mapEl.dataset.zoomLevel = z >= 19 ? 'high' : (z === 18 ? 'mid' : 'base');
-  }
-  // Cập nhật độ dày nét ranh thửa sắc nét theo mức phóng to/thu nhỏ
-  if (gpmbGeoJsonLayer) {
-    gpmbGeoJsonLayer.eachLayer((layer) => {
-      if (!layer.feature) return;
-      if (gpmbHighlightedLayer === layer) {
-        layer.setStyle({ color: '#ffffff', weight: 4.0, opacity: 1, fillOpacity: 0.95 });
-      } else {
-        layer.setStyle(getParcelStyleForFeature(layer.feature));
-      }
-    });
-  }
-  if (!gpmbLabelsLayer) return;
-  const shouldShow = gpmbShowLabels && z >= 17;
+  if (!gpmbMapInstance || !gpmbLabelsLayer) return;
+  const shouldShow = gpmbShowLabels && gpmbMapInstance.getZoom() >= 17;
   if (shouldShow) {
     if (!gpmbMapInstance.hasLayer(gpmbLabelsLayer)) {
       gpmbLabelsLayer.addTo(gpmbMapInstance);
@@ -881,11 +868,9 @@ function renderGpmbBoundaryOverlay() {
     filter: filterFn,
     style: () => ({
       interactive: false,
-      color: '#020617',
-      weight: 4.4,
-      opacity: 0.72,
-      lineCap: 'round',
-      lineJoin: 'round',
+      color: '#0f172a',
+      weight: 3.8,
+      opacity: 0.55,
       fill: false
     })
   }).addTo(gpmbMapInstance);
@@ -901,11 +886,9 @@ function renderGpmbBoundaryOverlay() {
       return {
         interactive: false,
         color: gdDef.lineColor,
-        weight: 2.4,
+        weight: 2.2,
         opacity: 1,
-        dashArray: '9 5',
-        lineCap: 'round',
-        lineJoin: 'round',
+        dashArray: '8 5',
         fill: false
       };
     }
@@ -996,7 +979,7 @@ async function initOrRefreshGpmbMap() {
 
         layer.on('mouseover', () => {
           if (gpmbHighlightedLayer !== layer) {
-            layer.setStyle({ weight: getDynamicParcelStrokeWeight() + 1.3, color: '#ffffff', fillOpacity: 0.92 });
+            layer.setStyle({ weight: 2.5, color: '#fef08a' });
           }
         });
 
@@ -1038,7 +1021,7 @@ function refreshGpmbMap() {
   gpmbGeoJsonLayer.eachLayer((layer) => {
     if (!layer.feature) return;
     if (gpmbHighlightedLayer === layer) {
-      layer.setStyle({ color: '#ffffff', weight: 4.0, opacity: 1, fillColor: getParcelStyleForFeature(layer.feature).fillColor, fillOpacity: 0.95 });
+      layer.setStyle({ color: '#facc15', weight: 3.8, opacity: 1, fillColor: getParcelStyleForFeature(layer.feature).fillColor, fillOpacity: 0.88 });
     } else {
       layer.setStyle(getParcelStyleForFeature(layer.feature));
     }
@@ -1078,7 +1061,6 @@ function setMapBaseLayer(baseKey) {
   if (container) {
     container.style.background = baseKey === 'blank' ? '#f8fafc' : '#0f172a';
   }
-  refreshGpmbMap();
   document.querySelectorAll('.map-base-btn').forEach(btn => {
     const active = btn.dataset.base === baseKey;
     btn.className = active

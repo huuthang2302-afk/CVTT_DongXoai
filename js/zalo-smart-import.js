@@ -290,7 +290,7 @@
       }
 
       const capitalSectionLines = [
-        `II. BẢNG TÌNH HÌNH BỐ TRÍ VỐN CÔNG TY & QUỸ CÒN LẠI:`,
+        `II. BẢNG TÌNH HÌNH CHUYỂN TIỀN & CHI TRẢ BT&HT:`,
         `+----------------------------------------------+----------------------+`,
         `| Chỉ tiêu dòng tiền                           | Số tiền (VNĐ)        |`,
         `+----------------------------------------------+----------------------+`,
@@ -300,7 +300,7 @@
         `+----------------------------------------------+----------------------+`
       ];
 
-      tsvLines.push('', 'II. TÌNH HÌNH BỐ TRÍ VỐN CÔNG TY', 'Chỉ tiêu\tSố tiền (VNĐ)');
+      tsvLines.push('', 'II. TÌNH HÌNH CHUYỂN TIỀN & CHI TRẢ BT&HT', 'Chỉ tiêu\tSố tiền (VNĐ)');
       tsvLines.push(`1. Công ty đã chuyển (${companyTransfers.length} đợt)\t${formatCurrency(companyTotal)}`);
       tsvLines.push(`2. Đã chi trả bồi thường cho dân\t${formatCurrency(allPaid)}`);
       tsvLines.push(`3. Số tiền quỹ còn lại sau chi trả\t${formatCurrency(remainFund)}`);
@@ -318,7 +318,7 @@
 
       const ta = document.getElementById('zalo-report-textarea');
       if (ta) ta.value = text;
-      renderMonthlyCashflowSection();
+      if (typeof renderMonthlyCashflowSection === 'function') renderMonthlyCashflowSection();
     }
 
     function copyZaloTableTsv() {

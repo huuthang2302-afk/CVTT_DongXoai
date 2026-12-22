@@ -1,8 +1,8 @@
 // =========================================================================
     // 12. NGĂN NHẬP LIỆU CHI TIẾT TỪNG THỬA & QUẢN LÝ TỪNG ĐỢT (DRAWER)
     // =========================================================================
-    const ROUND_FIELDS = ['Trích lục', 'TB THĐ', 'PD PABT', 'QĐTHĐ', 'CC THĐ', 'Chi trả BT', 'Thuế SDĐ', 'Chuyển tiền chi trả', 'Bàn giao MB', 'Bàn giao thực tế', 'Giao đất'];
-    const MONEY_ROUND_FIELDS = new Set(['PD PABT', 'Chi trả BT', 'Thuế SDĐ', 'Chuyển tiền chi trả']);
+    const ROUND_FIELDS = ['Trích lục', 'TB THĐ', 'PD PABT', 'QĐTHĐ', 'CC THĐ', 'Chi trả BT', 'Thuế SDĐ', 'Bàn giao MB', 'Bàn giao thực tế', 'Giao đất'];
+    const MONEY_ROUND_FIELDS = new Set(['PD PABT', 'Chi trả BT', 'Thuế SDĐ']);
     const AREA_ROUND_FIELDS = new Set(['Giao đất']);
 
     function parseRoundPartWithMoney(rawPart, allowColonMoney = true) {
@@ -497,7 +497,8 @@
       document.getElementById('f-paid-money').value = btPaidVal > 0 ? formatNumber(btPaidVal) : (hasPaidAny ? '0' : '');
       const taxMoneyEl = document.getElementById('f-tax-money');
       if (taxMoneyEl) taxMoneyEl.value = taxVal > 0 ? formatNumber(taxVal) : (hasTaxAny ? '0' : '');
-      document.getElementById('f-capital-money').value = capVal > 0 ? formatNumber(capVal) : '';
+      const capMoneyEl = document.getElementById('f-capital-money');
+      if (capMoneyEl) capMoneyEl.value = capVal > 0 ? formatNumber(capVal) : '';
       const gdAreaEl = document.getElementById('f-giaodat-area');
       if (gdAreaEl) gdAreaEl.value = (rec['Diện tích giao đất'] || 0) > 0 ? rec['Diện tích giao đất'] : '';
 
@@ -563,7 +564,8 @@
       const btPaidMoney = sumDrawerRounds('Chi trả BT') > 0 ? sumDrawerRounds('Chi trả BT') : parseVnNumber(document.getElementById('f-paid-money').value);
       const taxMoney = sumDrawerRounds('Thuế SDĐ') > 0 ? sumDrawerRounds('Thuế SDĐ') : parseVnNumber(document.getElementById('f-tax-money')?.value || '');
       const paidMoney = btPaidMoney + taxMoney;
-      let capMoney = parseVnNumber(document.getElementById('f-capital-money').value);
+      const capMoneyEl = document.getElementById('f-capital-money');
+      let capMoney = capMoneyEl ? parseVnNumber(capMoneyEl.value) : (drawerOriginalSnapshot?.['Số tiền đã chuyển'] || 0);
       if (paidMoney > 0 && capMoney < paidMoney) capMoney = paidMoney;
 
       const updatedObj = normalizeRecord({
@@ -590,7 +592,7 @@
         'Số tiền đã chi trả': paidMoney,
         'Thuế SDĐ': serializeRoundsToRecord('Thuế SDĐ'),
         'Số tiền thuế SDĐ': taxMoney,
-        'Chuyển tiền chi trả': serializeRoundsToRecord('Chuyển tiền chi trả'),
+        'Chuyển tiền chi trả': drawerOriginalSnapshot?.['Chuyển tiền chi trả'] || '',
         'Số tiền đã chuyển': capMoney,
         'Bàn giao MB': serializeRoundsToRecord('Bàn giao MB'),
         'Bàn giao thực tế': serializeRoundsToRecord('Bàn giao thực tế'),

@@ -109,13 +109,13 @@
       updateHeaderStatusBadge();
       applyEditPermissionsUI();
       syncMultiSelectDropdowns();
-      populateTransferFilterOptions();
+      if (typeof populateTransferFilterOptions === 'function') populateTransferFilterOptions();
       if (currentMainTab === 'dashboard') renderDashboardTab();
       else if (currentMainTab === 'parcels') renderParcelTable();
       else if (currentMainTab === 'households') renderHouseholdGroups();
-      else if (currentMainTab === 'transfer') renderTransferSheet();
-      else if (currentMainTab === 'zalo') generateZaloReport();
+      else if (currentMainTab === 'transfer' && typeof renderTransferSheet === 'function') renderTransferSheet();
       else if (currentMainTab === 'map' && typeof initOrRefreshGpmbMap === 'function') initOrRefreshGpmbMap();
+      else if (currentMainTab === 'zalo') generateZaloReport();
       if (typeof refreshGpmbMap === 'function') refreshGpmbMap();
       if (window.lucide) lucide.createIcons();
     }
@@ -144,7 +144,7 @@
         });
       }
 
-      // Tự động đồng bộ nền Google Sheet Bố trí vốn & Chi tiền (Bảng 1) từ link cố định
+      // Tự động đồng bộ nền Google Sheet Chuyển tiền & Chi trả BT&HT (Bảng 1) từ link cố định
       if (navigator.onLine !== false && typeof executeTransferGoogleSheetSync === 'function') {
         const initTransferCfg = getSavedTransferGoogleSheetConfig();
         executeTransferGoogleSheetSync({

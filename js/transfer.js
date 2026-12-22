@@ -129,18 +129,14 @@
             <td colspan="4" class="py-2.5 px-3">① TỔNG CỘNG CÔNG TY ĐÃ CHUYỂN (${companyTransfers.length} đợt)</td>
             <td class="py-2.5 px-3 text-right text-amber-300 text-sm">${formatCurrency(runningTotal)}</td>
             <td colspan="3" class="py-2.5 px-3 text-xs text-indigo-200">
-              ② Đã chi trả dân: <strong class="text-teal-300">${formatCurrency(totalPaid)}</strong>
-              <span class="mx-1.5">•</span>
-              Đã bố trí cho các hộ: <strong class="text-sky-300">${formatCurrency(totalAllocated)}</strong>
+              ② Đã chi trả cho dân: <strong class="text-teal-300">${formatCurrency(totalPaid)}</strong>
             </td>
           </tr>
           <tr class="${remainingAfterPaid >= 0 ? 'bg-emerald-900 text-white' : 'bg-rose-900 text-white'}">
             <td colspan="4" class="py-2.5 px-3">③ SỐ TIỀN QUỸ CÒN LẠI SAU CHI TRẢ (= ① − ②)</td>
             <td class="py-2.5 px-3 text-right text-sm ${remainingAfterPaid >= 0 ? 'text-emerald-200' : 'text-rose-200'}">${formatCurrency(remainingAfterPaid)}</td>
             <td colspan="3" class="py-2.5 px-3 text-xs">
-              Chưa phân bổ vào hộ (= ① − Bố trí): <strong>${formatCurrency(remainingUnallocated)}</strong>
-              <span class="mx-1.5">•</span>
-              ${needMore > 0 ? 'Cần chuyển thêm theo PD: <strong class="text-amber-200">' + formatCurrency(needMore) + '</strong>' : '<strong class="text-emerald-200">Đã đủ nguồn vốn PD PABT</strong>'}
+              ${needMore > 0 ? 'Cần chuyển thêm theo PD: <strong class="text-amber-200">' + formatCurrency(needMore) + '</strong>' : '<strong class="text-emerald-200">Đã đủ nguồn chi trả theo PD PABT</strong>'}
             </td>
           </tr>
         `;
@@ -156,7 +152,11 @@
       document.getElementById('tr-kpi-paid-hh').textContent = formatNumber(paidHhSet.size);
       document.getElementById('tr-kpi-paid-cnt').textContent = formatNumber(paidParcels.length);
       document.getElementById('tr-kpi-paid-total').textContent = formatCurrency(totalPaid);
-      document.getElementById('tr-kpi-allocated-sub').textContent = `Đã bố trí vốn cho: ${formatNumber(allocHhSet.size)} hộ (${formatCurrency(totalAllocated)})`;
+      const allocSubEl = document.getElementById('tr-kpi-allocated-sub');
+      if (allocSubEl) {
+        const pctPaid = totalPd > 0 ? Math.round((totalPaid / totalPd) * 1000) / 10 : 0;
+        allocSubEl.textContent = `Đạt ${pctPaid}% so với tổng giá trị PD PABT`;
+      }
       document.getElementById('tr-kpi-remaining').textContent = formatCurrency(remainingAfterPaid);
       document.getElementById('tr-kpi-pd-total').textContent = formatCurrency(totalPd);
       document.getElementById('tr-kpi-need-more').textContent = needMore > 0 ? `Cần chuyển thêm: ${formatCurrency(needMore)}` : 'Đã chuyển đủ theo PD PABT';
@@ -166,9 +166,7 @@
       if (balCard && remNote) {
         if (remainingAfterPaid >= 0) {
           balCard.className = 'bg-emerald-50/90 rounded-2xl border-2 border-emerald-500 p-4 shadow-sm';
-          remNote.textContent = remainingAfterPaid === remainingUnallocated
-            ? `= ① Công ty chuyển − ② Đã chi trả (✓ Khớp 100% số phân bổ hộ)`
-            : `= ① Công ty chuyển − ② Đã chi trả (Chưa phân bổ: ${formatCurrency(remainingUnallocated)})`;
+          remNote.textContent = '= ① Công ty đã chuyển − ② Đã chi trả cho dân';
         } else {
           balCard.className = 'bg-rose-50/90 rounded-2xl border-2 border-rose-500 p-4 shadow-sm';
           remNote.textContent = '⚠️ Chi trả vượt số Công ty đã chuyển!';
@@ -303,8 +301,14 @@
 
     function renderTransferSheet() {
       populateTransferFilterOptions();
-      updateTransferBatchToolbar();
       renderCompanyTransfersTable();
+
+      const tbodyCheck = document.getElementById('transfer-table-tbody');
+      if (!tbodyCheck) {
+        renderMonthlyCashflowSection();
+        return;
+      }
+      updateTransferBatchToolbar();
 
       const allHhGroups = buildTransferHouseholdGroups();
 

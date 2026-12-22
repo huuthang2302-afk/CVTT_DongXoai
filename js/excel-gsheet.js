@@ -283,7 +283,7 @@
         if (hRow !== -1) {
           const byKey = new Map();
           allRecords.forEach(rec => byKey.set(`${rec['Tờ BĐ']}/${rec['Số thửa']}`, rec));
-          const hhGroups = buildTransferHouseholdGroups();
+          const hhGroups = (typeof buildTransferHouseholdGroups === 'function') ? buildTransferHouseholdGroups() : [];
           const byOwner = new Map();
           hhGroups.forEach(g => byOwner.set(removeVietnameseTones(g.name), g));
 
@@ -1100,7 +1100,7 @@
 
     function buildCapitalSheetAoa() {
       const rows = [
-        ['BẢNG 1: CHI TIẾT CÁC ĐỢT CÔNG TY CHUYỂN TIỀN BỐ TRÍ VỐN'],
+        ['BẢNG 1: CHI TIẾT CÁC ĐỢT CÔNG TY CHUYỂN TIỀN'],
         ['Đợt chuyển', 'Ngày chuyển', 'Số chứng từ / UNC', 'Phạm vi / GĐ', 'Số tiền Công ty chuyển (VNĐ)', 'Lũy kế đã chuyển (VNĐ)', 'Nội dung / Ghi chú']
       ];
       let run = 0;
@@ -1110,26 +1110,16 @@
         rows.push([tr.dot, tr.ngay, tr.chungTu, tr.phamVi, amt, run, tr.ghiChu]);
       });
       const totalPaid = allRecords.reduce((s, r) => s + (r['Số tiền đã chi trả'] || 0), 0);
-      const totalAllocated = allRecords.reduce((s, r) => s + (r['Số tiền đã chuyển'] || 0), 0);
       rows.push(['TỔNG CỘNG CÔNG TY ĐÃ CHUYỂN', '', '', '', run, run, '']);
       rows.push(['TỔNG ĐÃ CHI TRẢ BỒI THƯỜNG CHO DÂN', '', '', '', totalPaid, '', '']);
       rows.push(['SỐ TIỀN QUỸ CÒN LẠI SAU CHI TRẢ', '', '', '', run - totalPaid, '', '']);
-      rows.push(['SỐ TIỀN CHƯA PHÂN BỔ VÀO HỘ', '', '', '', run - totalAllocated, '', '']);
       rows.push([]);
-      rows.push(['BẢNG 2: BỐ TRÍ VỐN THEO HỘ GIA ĐÌNH']);
-      rows.push(['STT', 'Chủ sử dụng (Hộ gia đình)', 'Số thửa', 'Giai đoạn', 'Tổng giá trị PD PABT (VNĐ)', 'Số tiền đã bố trí vốn (VNĐ)', 'Đợt bố trí vốn', 'Đã chi trả cho hộ (VNĐ)']);
-      const hhGroups = buildTransferHouseholdGroups();
-      hhGroups.forEach((g, idx) => {
-        rows.push([idx + 1, g.name, g.items.length, g.gds.join(', '), g.totPd, g.totCap, g.roundsLabel, g.totPaid]);
-      });
-      rows.push([]);
-      rows.push(['BẢNG 3: ĐỐI CHIẾU CHI TRẢ & PHÂN BỔ VỐN TỪNG THỬA ĐẤT']);
-      rows.push(['GĐ', 'Tờ BĐ', 'Số thửa', 'Chủ sử dụng', 'Giá trị PD PABT (VNĐ)', 'Số tiền đã chi trả (VNĐ)', 'Vốn phân bổ thửa (VNĐ)', 'Đợt bố trí vốn']);
+      rows.push(['BẢNG 2: ĐỐI CHIẾU CHI TRẢ BỒI THƯỜNG TỪNG THỬA ĐẤT']);
+      rows.push(['GĐ', 'Tờ BĐ', 'Số thửa', 'Chủ sử dụng', 'Giá trị PD PABT (VNĐ)', 'Số tiền đã chi trả (VNĐ)']);
       allRecords.forEach(r => {
         rows.push([
           r['GĐ'], r['Tờ BĐ'], r['Số thửa'], r['Chủ sử dụng'],
-          r['Giá trị PD PABT'] || 0, r['Số tiền đã chi trả'] || 0,
-          r['Số tiền đã chuyển'] || 0, r['Chuyển tiền chi trả'] || ''
+          r['Giá trị PD PABT'] || 0, r['Số tiền đã chi trả'] || 0
         ]);
       });
       return rows;
@@ -1174,13 +1164,15 @@
       XLSX.utils.book_append_sheet(wb, ws1, 'Thong_ke_GPMB');
 
       const ws2 = XLSX.utils.aoa_to_sheet(buildCapitalSheetAoa());
-      XLSX.utils.book_append_sheet(wb, ws2, 'Cong ty chuyen tien');
-      const { summaryAoa, hhDetailAoa } = buildMonthlyReportSheetsAoa();
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summaryAoa), 'Bao_cao_theo_thang');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(hhDetailAoa), 'Ho_dan_nhan_tien_thang');
+      XLSX.utils.book_append_sheet(wb, ws2, 'Chi_tra_BT_HT');
+      if (typeof buildMonthlyReportSheetsAoa === 'function') {
+        const { summaryAoa, hhDetailAoa } = buildMonthlyReportSheetsAoa();
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summaryAoa), 'Bao_cao_theo_thang');
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(hhDetailAoa), 'Ho_dan_nhan_tien_thang');
+      }
 
       XLSX.writeFile(wb, `ThongKe_GPMB_CVTT_DongXoai_${new Date().toISOString().slice(0, 10)}.xlsx`);
-      showToast('📥 Đã xuất file Excel 2 Sheet (có đầy đủ cột Hoàn thành công tác GPMB)!', 'success');
+      showToast('📥 Đã xuất file Excel thống kê GPMB & Chi trả BT&HT!', 'success');
     }
 
     function exportTransferSheetOnly() {
