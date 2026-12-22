@@ -11,9 +11,10 @@
     let companyTransfers = [];
     let currentDataSourceLabel = 'Dữ liệu mẫu (120 thửa)';
 
-    // Phân quyền Chủ sở hữu duy nhất
+    // Phân quyền Chủ sở hữu duy nhất (khóa cứng bằng mã băm SHA-256)
+    const DEFAULT_ADMIN_PIN_HASH = '0925ce79ffb61c5d94bdcdff9ab82936452fd5ebf097e79210db100011024be7';
     let isAdminUnlocked = false;
-    let adminPinHash = '';
+    let adminPinHash = DEFAULT_ADMIN_PIN_HASH;
     let adminAuthModalMode = 'UNLOCK';
 
     // Lịch sử Hoàn tác / Back lại trước đó (Undo)
@@ -863,7 +864,7 @@
 
     async function loadInitialData() {
       const embedded = window.__EMBEDDED_PUBLISH_PAYLOAD__ || null;
-      adminPinHash = localStorage.getItem(STORAGE_KEY_ADMIN_HASH) || (embedded?.adminPinHash || '');
+      adminPinHash = DEFAULT_ADMIN_PIN_HASH || localStorage.getItem(STORAGE_KEY_ADMIN_HASH) || (embedded?.adminPinHash || '');
       if (adminPinHash && sessionStorage.getItem(SESSION_KEY_ADMIN_UNLOCKED) === adminPinHash) {
         isAdminUnlocked = true;
       }

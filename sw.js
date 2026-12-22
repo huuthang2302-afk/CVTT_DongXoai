@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cvtt-dong-xoai-pwa-v28';
+const CACHE_NAME = 'cvtt-dong-xoai-pwa-v29';
 const CORE_ASSETS = [
   './',
   './index.html',
