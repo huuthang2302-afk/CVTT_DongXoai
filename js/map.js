@@ -61,6 +61,9 @@ let gpmbShowLabels = true;
 let gpmbHighlightedLayer = null;
 let gpmbSelectedFeatureProps = null;
 let gpmbPendingFocusKey = null;
+let gpmbFillOpacityScale = 0.85;
+let gpmbUserLocationLayer = null;
+let gpmbScaleControlAdded = false;
 
 function makeParcelMapKey(toBd, soThua) {
   const t = normalizeToBdValue(toBd);
@@ -295,12 +298,16 @@ function getParcelStyleForFeature(feature) {
     };
   }
 
+  const zoom = gpmbMapInstance ? gpmbMapInstance.getZoom() : 16;
+  const weight = zoom <= 15 ? 0.65 : (zoom === 16 ? 1.0 : (zoom === 17 ? 1.25 : (zoom === 18 ? 1.6 : 2.0)));
+  const scaledFill = Math.max(0.08, Math.min(0.95, st.fillOpacity * gpmbFillOpacityScale));
+
   return {
     color: st.border,
-    weight: 1.2,
-    opacity: 0.92,
+    weight,
+    opacity: 0.94,
     fillColor: st.color,
-    fillOpacity: st.fillOpacity,
+    fillOpacity: scaledFill,
     dashArray: st.key === 'UNMATCHED' ? '3 3' : null
   };
 }
@@ -748,7 +755,8 @@ function updateGpmbMapStatsAndLegend() {
 
 function updateGpmbLabelsVisibility() {
   if (!gpmbMapInstance || !gpmbLabelsLayer) return;
-  const shouldShow = gpmbShowLabels && gpmbMapInstance.getZoom() >= 17;
+  const zoom = gpmbMapInstance.getZoom();
+  const shouldShow = gpmbShowLabels && zoom >= 17;
   if (shouldShow) {
     if (!gpmbMapInstance.hasLayer(gpmbLabelsLayer)) {
       gpmbLabelsLayer.addTo(gpmbMapInstance);
@@ -758,6 +766,85 @@ function updateGpmbLabelsVisibility() {
       gpmbMapInstance.removeLayer(gpmbLabelsLayer);
     }
   }
+  const mapEl = document.getElementById('gpmb-leaflet-map');
+  if (mapEl) {
+    mapEl.classList.toggle('gpmb-zoom-detail', zoom >= 19);
+    mapEl.classList.toggle('gpmb-light-base', gpmbCurrentBaseKey === 'light' || gpmbCurrentBaseKey === 'blank' || gpmbCurrentBaseKey === 'osm');
+  }
+}
+
+function updateGpmbParcelStrokeByZoom() {
+  if (!gpmbMapInstance || !gpmbGeoJsonLayer) return;
+  gpmbGeoJsonLayer.eachLayer((layer) => {
+    if (!layer.feature) return;
+    if (gpmbHighlightedLayer === layer) {
+      const base = getParcelStyleForFeature(layer.feature);
+      layer.setStyle({ color: '#facc15', weight: Math.max(3.2, base.weight + 1.8), opacity: 1, fillColor: base.fillColor, fillOpacity: Math.min(0.92, base.fillOpacity + 0.14) });
+    } else {
+      layer.setStyle(getParcelStyleForFeature(layer.feature));
+    }
+  });
+}
+
+function setMapFillOpacity(percentVal) {
+  const pct = Math.max(10, Math.min(100, Number(percentVal) || 85));
+  gpmbFillOpacityScale = pct / 100;
+  const lbl = document.getElementById('lbl-map-opacity');
+  if (lbl) lbl.textContent = `${pct}%`;
+  updateGpmbParcelStrokeByZoom();
+}
+
+function toggleMapFullscreen() {
+  const col = document.getElementById('map-canvas-col');
+  const btn = document.getElementById('btn-map-fullscreen');
+  if (!col) return;
+  const isFull = col.classList.toggle('gpmb-map-fullscreen');
+  if (btn) btn.textContent = isFull ? '✕ Thu nhỏ' : '⛶ Toàn màn hình';
+  setTimeout(() => {
+    if (gpmbMapInstance) gpmbMapInstance.invalidateSize(true);
+  }, 150);
+}
+
+function locateUserOnMap() {
+  if (!gpmbMapInstance) return;
+  if (!navigator.geolocation) {
+    if (typeof showToast === 'function') showToast('Thiết bị không hỗ trợ định vị GPS', 'error');
+    return;
+  }
+  const btn = document.getElementById('btn-map-locate');
+  if (btn) btn.textContent = '⏳ Đang định vị...';
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      if (btn) btn.textContent = '📍 Vị trí tôi';
+      const { latitude, longitude, accuracy } = pos.coords;
+      if (gpmbUserLocationLayer) {
+        gpmbMapInstance.removeLayer(gpmbUserLocationLayer);
+      }
+      gpmbUserLocationLayer = L.layerGroup([
+        L.circle([latitude, longitude], {
+          radius: Math.min(accuracy || 20, 120),
+          color: '#0284c7',
+          weight: 1.5,
+          fillColor: '#38bdf8',
+          fillOpacity: 0.18
+        }),
+        L.circleMarker([latitude, longitude], {
+          radius: 7,
+          color: '#ffffff',
+          weight: 2.5,
+          fillColor: '#0284c7',
+          fillOpacity: 1
+        }).bindTooltip(`Vị trí hiện tại (±${Math.round(accuracy || 0)}m)`, { direction: 'top' })
+      ]).addTo(gpmbMapInstance);
+      gpmbMapInstance.setView([latitude, longitude], Math.max(gpmbMapInstance.getZoom(), 18), { animate: true });
+      if (typeof showToast === 'function') showToast('Đã xác định vị trí GPS trên bản đồ', 'success');
+    },
+    (err) => {
+      if (btn) btn.textContent = '📍 Vị trí tôi';
+      if (typeof showToast === 'function') showToast(`Không lấy được GPS: ${err.message}`, 'error');
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
 }
 
 function rebuildGpmbParcelLabels() {
@@ -773,14 +860,17 @@ function rebuildGpmbParcelLabels() {
     const st = getParcelGpmbStatus(rec);
     if (!isFeatureVisibleUnderFilters(p, rec, st)) continue;
 
+    const rawArea = rec && rec['Diện tích'] ? Number(String(rec['Diện tích']).replace(',', '.')) : (p.dt ? Number(p.dt) : 0);
+    const areaText = rawArea > 0 ? `<small class="gpmb-label-area">${Math.round(rawArea).toLocaleString('vi-VN')}m²</small>` : '';
+
     const m = L.marker([p.c[1], p.c[0]], {
       interactive: false,
       pane: MAP_LABELS_PANE,
       icon: L.divIcon({
         className: 'gpmb-parcel-label',
-        html: `<span>${escapeHtml(p.thua)}</span>`,
-        iconSize: [28, 14],
-        iconAnchor: [14, 7]
+        html: `<span>${escapeHtml(p.thua)}</span>${areaText}`,
+        iconSize: [48, 22],
+        iconAnchor: [24, 11]
       })
     });
     markers.push(m);
@@ -1005,19 +1095,42 @@ async function initOrRefreshGpmbMap() {
         subdomains: ['0', '1', '2', '3'],
         maxZoom: 22,
         maxNativeZoom: 20,
+        detectRetina: true,
         attribution: 'Google Satellite'
+      }),
+      hybrid: L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+        subdomains: ['0', '1', '2', '3'],
+        maxZoom: 22,
+        maxNativeZoom: 20,
+        detectRetina: true,
+        attribution: 'Google Hybrid'
       }),
       osm: L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
         subdomains: ['0', '1', '2', '3'],
         maxZoom: 22,
         maxNativeZoom: 20,
+        detectRetina: true,
         attribution: 'Google Maps'
+      }),
+      light: L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        subdomains: ['a', 'b', 'c', 'd'],
+        maxZoom: 22,
+        maxNativeZoom: 20,
+        detectRetina: true,
+        attribution: 'CARTO Positron'
       }),
       blank: L.layerGroup()
     };
 
     gpmbBaseLayers.satellite.addTo(gpmbMapInstance);
-    gpmbMapInstance.on('zoomend', updateGpmbLabelsVisibility);
+    if (!gpmbScaleControlAdded) {
+      L.control.scale({ metric: true, imperial: false, position: 'bottomleft' }).addTo(gpmbMapInstance);
+      gpmbScaleControlAdded = true;
+    }
+    gpmbMapInstance.on('zoomend', () => {
+      updateGpmbLabelsVisibility();
+      updateGpmbParcelStrokeByZoom();
+    });
   }
 
   let isFirstRender = false;
@@ -1135,7 +1248,9 @@ function setMapBaseLayer(baseKey) {
   gpmbCurrentBaseKey = baseKey;
   const container = document.getElementById('gpmb-leaflet-map');
   if (container) {
-    container.style.background = baseKey === 'blank' ? '#f8fafc' : '#0f172a';
+    container.style.background = (baseKey === 'blank' || baseKey === 'light') ? '#f8fafc' : '#0f172a';
+    container.classList.toggle('gpmb-grid-blank', baseKey === 'blank');
+    container.classList.toggle('gpmb-light-base', baseKey === 'light' || baseKey === 'blank' || baseKey === 'osm');
   }
   if (gpmbShowQh) renderGpmbQhOverlay();
   document.querySelectorAll('.map-base-btn').forEach(btn => {

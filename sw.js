@@ -1,10 +1,11 @@
-const CACHE_NAME = 'cvtt-dong-xoai-pwa-v29';
+const CACHE_NAME = 'cvtt-dong-xoai-pwa-v32';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './css/app.css',
   './css/pdf-docs.css',
+  './css/theme.css',
   './assets/masterplan-bg.jpg',
   './assets/author-avatar.png',
   './data/published-data.json',
@@ -24,6 +25,7 @@ const CORE_ASSETS = [
   './js/excel-gsheet.js',
   './js/map.js',
   './js/init-pwa.js',
+  './js/pro-features.js',
   './js/pdf-docs.js',
   './js/vendor/pdf.min.js',
   './js/vendor/pdf.worker.min.js',
